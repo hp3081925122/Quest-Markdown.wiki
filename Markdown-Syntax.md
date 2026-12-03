@@ -70,3 +70,32 @@ Render any registered item icon inline as an image block:
 
 ### Animated GIF Playback
 Multi-frame GIFs (from either `docs/` or resource packs) are decoded with full transparency, per-frame delay, and GIF disposal handling, then played smoothly inside the quest panel.
+
+---
+
+## Embedding Native FTB Quests Description Elements (` ```ftb `)
+
+Wrap any native FTB Quests description lines inside a ` ```ftb ` (aliases: ` ```ftbq `, ` ```ftbquests `) fenced block to reuse FTB Quests' own parser and native widgets (`QuestDescriptionField` and `ImageComponentWidget`) directly inside Markdown — preserving 100% identical appearance, hover tooltips, click actions, and compatibility with other FTB Quests addons (such as **FTB Quest Enhance**):
+
+````markdown
+```ftb
+{"text":"[Jump to Quest]","color":"gold","bold":true,"clickEvent":{"action":"change_page","value":"1111111111111111"},"hoverEvent":{"action":"show_text","contents":"Open target quest"}}
+[
+  {"text":"Multi-line JSON: ","color":"gray"},
+  {
+    "text":"[Hover Diamond Sword & Copy]",
+    "color":"aqua",
+    "underlined":true,
+    "clickEvent":{"action":"copy_to_clipboard","value":"/say hello"},
+    "hoverEvent":{"action":"show_item","contents":{"id":"minecraft:diamond_sword","count":1}}
+  }
+]
+{image:minecraft:textures/item/nether_star.png width:32 height:32 align:center click_action:open_quest:1111111111111111}
+&eNative &aFTB &bcolor codes &rand translation keys
+```
+````
+
+- **One entry per line** (paste straight from FTB Quests descriptions), plus automatic merging for pretty-printed multi-line JSON objects/arrays.
+- **Supports all native features**: Raw JSON `clickEvent` (`change_page`, `open_url`, `run_command`, `suggest_command`, `copy_to_clipboard`) and `hoverEvent` (`show_text`, `show_item`, `show_entity`), `{image:...}` with click actions, `{text:...}`, translation keys, `&` formatting codes, and addon extensions registered on `QuestDescriptionField` / `ImageComponentWidget`.
+- **Edit-mode safety**: Embedded native widgets are read-only in edit mode so right-clicking or double-clicking them never overwrites the `{quest_markdown:...}` line in the quest.
+- **Note on `{@pagebreak}`**: FTB page breaks are pre-indexed on the quest's top-level description list; to split Markdown across pages, use separate `{quest_markdown:page1.md}` / `{@pagebreak}` / `{quest_markdown:page2.md}` lines in the quest description.

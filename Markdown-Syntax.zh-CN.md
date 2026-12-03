@@ -70,3 +70,32 @@
 
 ### GIF 动图播放
 无论是本地 `docs/` 目录还是资源包中的多帧 GIF，模组都会完整解析透明通道、每帧延迟和 GIF disposal 帧合成规则，并在任务面板内流畅逐帧播放。
+
+---
+
+## 嵌入原生 FTB 任务描述组件（` ```ftb `）
+
+使用 ` ```ftb `（别名 ` ```ftbq `、` ```ftbquests `）围栏块，即可在 Markdown 文档中直接复用 FTB Quests 原生解析器与原生控件（`QuestDescriptionField` 与 `ImageComponentWidget`），外观、悬停提示、点击交互以及与 **FTB Quest Enhance** 等其他 FTB 附属模组扩展保持 100% 一致：
+
+````markdown
+```ftb
+{"text":"[点击跳转指定任务]","color":"gold","bold":true,"clickEvent":{"action":"change_page","value":"1111111111111111"},"hoverEvent":{"action":"show_text","contents":"点击打开目标任务"}}
+[
+  {"text":"多行 JSON 混排：","color":"gray"},
+  {
+    "text":"[悬停查看钻石剑 & 点击复制]",
+    "color":"aqua",
+    "underlined":true,
+    "clickEvent":{"action":"copy_to_clipboard","value":"/say hello"},
+    "hoverEvent":{"action":"show_item","contents":{"id":"minecraft:diamond_sword","count":1}}
+  }
+]
+{image:minecraft:textures/item/nether_star.png width:32 height:32 align:center click_action:open_quest:1111111111111111}
+&e原生 &aFTB &b颜色码 &r与翻译键
+```
+````
+
+- **单行即一条**（直接从 FTB 任务描述复制粘贴即可使用），同时自动识别并合并跨行格式化的 JSON 对象/数组。
+- **完整支持原生能力**：Raw JSON 的全部 `clickEvent`（`change_page`、`open_url`、`run_command`、`suggest_command`、`copy_to_clipboard`）与 `hoverEvent`（`show_text`、`show_item`、`show_entity`）、带点击动作的 `{image:...}`、`{text:...}`、翻译键、`&` 颜色样式码，以及挂载在 `QuestDescriptionField` / `ImageComponentWidget` 上的第三方附属功能（如 Quest Enhance 的思索、视频、表格等）。
+- **编辑模式只读保护**：嵌入在 `.md` 内的原生控件在编辑模式下禁用右键/双击行编辑，避免误操作覆盖任务描述里的 `{quest_markdown:...}` 引用行。
+- **关于 `{@pagebreak}`**：FTB 分页符由任务顶层描述预先切分，如需分页请直接在任务描述中写 `{quest_markdown:page1.md}` → `{@pagebreak}` → `{quest_markdown:page2.md}`。
