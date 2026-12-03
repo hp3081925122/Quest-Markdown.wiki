@@ -1,6 +1,6 @@
 # FTB Quest Markdown Wiki
 
-**FTB Quest Markdown** (`quest_markdown`) is an addon for **FTB Quests** that renders external Markdown documents, offline LaTeX math formulas, Mermaid flowcharts, local images, animated GIFs, and resource-pack textures directly inside quest description panels, along with an interactive **LaTeX Formula Helper (`∑`)**.
+**FTB Quest Markdown** (`quest_markdown`) is an addon for **FTB Quests** that renders external Markdown documents, offline LaTeX math formulas, Mermaid flowcharts, local images, animated GIFs, resource-pack textures, and embedded native FTB Quests components (` ```ftb `) directly inside quest description panels, along with an interactive **LaTeX Formula Helper (`∑`)**.
 
 English is the default language for this wiki. The complete Chinese entry point is [中文首页](Home.zh-CN).
 
@@ -17,7 +17,7 @@ English is the default language for this wiki. The complete Chinese entry point 
 
 ## Documentation Pages
 
-- [Markdown & Media Syntax](Markdown-Syntax) — Supported Markdown formatting, tables, code pills, resource-pack textures, local images (`../` relative paths), and animated GIFs.
+- [Markdown & Media Syntax](Markdown-Syntax) — Supported Markdown formatting, tables, code pills, resource-pack textures, local images (`../` relative paths), animated GIFs, and embedded native FTB Quests blocks (` ```ftb ` / ` ```ftbq `).
 - [LaTeX Math & Formula Helper](LaTeX-Math) — Offline `$...$` / `$$...$$` rendering in Markdown and vanilla quest descriptions, `&` color inheritance, the `∑` Formula Helper, parameter modals, quick-edit chips, and edit-mode right-click editing.
 - [Mermaid Flowcharts](Mermaid-Flowcharts) — Native `mermaid` flowchart syntax, directions, node shapes, arrow styles, edge labels, and `subgraph` groups.
 - [Configuration & Commands](Configuration) — Common/client TOML options, smooth system TrueType font configuration, automatic window width (`min_width`), multiplayer sync, and `/quest_markdown reload`.
