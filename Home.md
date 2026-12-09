@@ -17,7 +17,8 @@ English is the default language for this wiki. The complete Chinese entry point 
 
 ## Documentation Pages
 
-- [Markdown & Media Syntax](Markdown-Syntax) — Supported Markdown formatting, quest reference & page-jump links (`[[QUEST_ID/page]]`), tables, code pills, resource-pack textures, local images (`../` relative paths), animated GIFs, and embedded native FTB Quests blocks (` ```ftb ` / ` ```ftbq `).
+- [Markdown & Media Syntax](Markdown-Syntax) — General Markdown formatting, tables, code pills, resource-pack textures, local images (`../` relative paths), and animated GIFs.
+- [FTB Quests Interactive Syntax & Native Blocks](FTB-Quests-Syntax) — Quest & page jumps (`[[QUEST_ID/page]]`), inline items (`[[item:id]]`) with tooltips & JEI/EMI recipes, `copy:` / `suggest:` / `command:` / `docs:` / `hover:` links, hex colors (`&#RRGGBB`), `<kbd>` / `{keybind:...}`, callout cards, checklists, sized/clickable images, and wrapping raw FTB editor content with ` ```ftb `.
 - [LaTeX Math & Formula Helper](LaTeX-Math) — Offline `$...$` / `$$...$$` rendering in Markdown and vanilla quest descriptions, `&` color inheritance, the `∑` Formula Helper, parameter modals, quick-edit chips, and edit-mode right-click editing.
 - [Mermaid Flowcharts](Mermaid-Flowcharts) — Native `mermaid` flowchart syntax, directions, node shapes, arrow styles, edge labels, and `subgraph` groups.
 - [Configuration & Commands](Configuration) — Common/client TOML options, smooth system TrueType font configuration, automatic window width (`min_width`), multiplayer sync, and `/quest_markdown reload`.
@@ -26,6 +27,7 @@ English is the default language for this wiki. The complete Chinese entry point 
 
 - [中文首页](Home.zh-CN)
 - [Markdown 与图片/GIF 语法](Markdown-Syntax.zh-CN)
+- [FTB 任务书专属语法与原生组件](FTB-Quests-Syntax.zh-CN)
 - [LaTeX 数学公式与公式助手](LaTeX-Math.zh-CN)
 - [Mermaid 流程图指南](Mermaid-Flowcharts.zh-CN)
 - [配置文件与命令说明](Configuration.zh-CN)
