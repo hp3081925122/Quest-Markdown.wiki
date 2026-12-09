@@ -33,7 +33,32 @@ Relative paths are strictly sandboxed inside `<docsDirectory>` to prevent direct
 | Code Blocks | ```` ```java ... ``` ```` | Monospace block with language badge |
 | Tables | Standard GFM pipe tables (`:---`, `:---:`, `---:`) | Automatic column width balancing and alignment |
 | Horizontal Rule | `---` or `***` | Full-width subtle divider |
-| Links | `[Visit GitHub](https://github.com/...)` | Clickable links with hover highlight |
+| Links & Quest Refs | `[Visit GitHub](https://github.com/...)`, `[[QUEST_ID/2]]` | Clickable URLs, quest/chapter jumps, and FTB click actions with hover highlight |
+
+---
+
+## Quest References & Page Jumps
+
+Jump directly to another quest, quest link, chapter, or a specific 1-based page without writing raw FTB Quests JSON `change_page` events.
+
+Replace `55C9E55BF95DA6E8` with the target quest/chapter hex ID (in edit mode, right-click a quest or chapter and click **Copy ID**), and replace `Custom Label` with any text you want to display.
+
+| Syntax | Example | Behavior |
+|---|---|---|
+| `[[<ID>]]` / `[[#<ID>]]` | `[[55C9E55BF95DA6E8]]` | Automatically displays the target quest/chapter's current localized title; click to open |
+| `[[<ID>/<page>]]` | `[[55C9E55BF95DA6E8/2]]` | Automatically displays the target title and jumps directly to page `2` (1-based) |
+| `[[<ID>\|<Label>]]` | `[[55C9E55BF95DA6E8\|ME Interface]]` | Custom display text (supports `**bold**`, `&` color codes, etc.; safe inside Markdown tables without splitting columns) |
+| `[[<ID>/<page>\|<Label>]]` | `[[55C9E55BF95DA6E8/2\|**Page 2 Guide**]]` | Custom display text + jump to page `2` |
+| `[<Label>](#<ID>)` / `[<Label>](#<ID>/<page>)` | `[ME Interface](#55C9E55BF95DA6E8/1)` | Standard Markdown link syntax, friendly to external Markdown editors |
+| `[<Label>](quest:<ID>/<page>)` / `ftbq:` | `[ME Interface](quest:55C9E55BF95DA6E8/2)` | Explicit scheme syntax (`quest:` / `ftbq:`, case-insensitive) |
+| `[](#<ID>)` / `[](quest:<ID>/<page>)` | `[](#55C9E55BF95DA6E8/2)` | Empty label automatically resolves the target quest/chapter title |
+
+### Notes & Behavior
+- **Works everywhere**: Quest links and regular links are clickable and hoverable in paragraphs, headings, blockquotes, list items, and tables.
+- **Hover tooltip**: Shows the target's localized title, target page number (when `/page` is specified), and parent chapter name.
+- **Missing ID hint**: If a referenced quest/chapter ID does not exist in the current quest file, the link is tinted coral-red with a missing-target warning tooltip so pack authors can spot broken links easily.
+- **No false positives**: Bare `[[...]]` requires an 8–16 character hex ID (so plain text like `[[1234]]` or `[[Note]]` stays untouched). Explicit `#`, `quest:`, and `ftbq:` links accept 1–16 hex digits.
+- **Other FTB click URL schemes**: Standard Markdown links also forward non-quest URLs to FTB Library's native click handler, such as `[Open Website](https://...)`, `[Run Command](command:/say hello)`, and `[Custom Event](custom:modid:event_id)`.
 
 ---
 
@@ -97,5 +122,6 @@ Wrap any native FTB Quests description lines inside a ` ```ftb ` (aliases: ` ```
 
 - **One entry per line** (paste straight from FTB Quests descriptions), plus automatic merging for pretty-printed multi-line JSON objects/arrays.
 - **Supports all native features**: Raw JSON `clickEvent` (`change_page`, `open_url`, `run_command`, `suggest_command`, `copy_to_clipboard`) and `hoverEvent` (`show_text`, `show_item`, `show_entity`), `{image:...}` with click actions, `{text:...}`, translation keys, `&` formatting codes, and addon extensions registered on `QuestDescriptionField` / `ImageComponentWidget`.
+- **Tip**: For simple quest or page jumps, you do **not** need raw JSON `change_page` inside ` ```ftb ` — use native `[[QUEST_ID/page]]` or `[Label](#QUEST_ID/page)` syntax directly in Markdown instead.
 - **Edit-mode safety**: Embedded native widgets are read-only in edit mode so right-clicking or double-clicking them never overwrites the `{quest_markdown:...}` line in the quest.
 - **Note on `{@pagebreak}`**: FTB page breaks are pre-indexed on the quest's top-level description list; to split Markdown across pages, use separate `{quest_markdown:page1.md}` / `{@pagebreak}` / `{quest_markdown:page2.md}` lines in the quest description.

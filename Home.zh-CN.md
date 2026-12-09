@@ -1,6 +1,6 @@
 # FTB Quest Markdown Wiki（中文）
 
-**FTB Quest Markdown**（`quest_markdown`）是一款面向 **FTB Quests** 的附属模组，支持在任务详情页中直接渲染外部 Markdown 文档、离线 LaTeX 数学公式、Mermaid 流程图、本地图片、GIF 动图、资源包贴图以及原生 FTB 任务书组件块（` ```ftb `），并内置可视化 **LaTeX 公式助手（`∑`）**。
+**FTB Quest Markdown**（`quest_markdown`）是一款面向 **FTB Quests** 的附属模组，支持在任务详情页中直接渲染外部 Markdown 文档、原生任务引用与页码跳转（`[[任务ID/页码]]`）、离线 LaTeX 数学公式、Mermaid 流程图、本地图片、GIF 动图、资源包贴图以及原生 FTB 任务书组件块（` ```ftb `），并内置可视化 **LaTeX 公式助手（`∑`）**。
 
 英文是本 Wiki 的默认语言，英文入口见 [Home](Home)。
 
@@ -17,7 +17,7 @@
 
 ## 文档目录
 
-- [Markdown 与图片/GIF 语法](Markdown-Syntax.zh-CN)：支持的 Markdown 排版、自适应表格、行内代码胶囊、资源包贴图、本地图片（含 `../` 相对路径）、GIF 动图，以及 ` ```ftb ` 原生 FTB 任务组件块嵌入。
+- [Markdown 与图片/GIF 语法](Markdown-Syntax.zh-CN)：支持的 Markdown 排版、任务引用与指定页码跳转（`[[任务ID/页码]]`）、自适应表格、行内代码胶囊、资源包贴图、本地图片（含 `../` 相对路径）、GIF 动图，以及 ` ```ftb ` 原生 FTB 任务组件块嵌入。
 - [LaTeX 数学公式与公式助手](LaTeX-Math.zh-CN)：Markdown 与 FTB 原生描述中的 `$...$` / `$$...$$` 离线渲染、`&` 颜色继承、`∑` 公式助手、可视化填参弹窗、结构快改胶囊与编辑模式右键直编。
 - [Mermaid 流程图指南](Mermaid-Flowcharts.zh-CN)：原生 `mermaid` 代码块流程图语法、方向、节点形状、箭头样式、连线标签与 `subgraph` 子图分组。
 - [配置文件与命令说明](Configuration.zh-CN)：通用/客户端 TOML 配置项、系统平滑 TrueType 字体配置、任务窗口自动宽度（`min_width`）、联机同步与 `/quest_markdown reload`。
